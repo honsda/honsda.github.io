@@ -1,31 +1,94 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-sans: "JetBrains Mono", ui-monospace, monospace;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-display: "Space Grotesk", sans-serif;
+
+  --color-ink-black: #080808;
+  --color-ink-deep: #0d0d0d;
+  --color-ink-surface: #111111;
+
+  --color-paper: #e8e4dc;
+  --color-paper-mid: #c8c4bc;
+  --color-paper-dim: #999999;
+  --color-paper-muted: #777777;
+  --color-paper-ghost: #666666;
+
+  --color-indigo: #7880a8;
+  --color-indigo-muted: #5a628f;
+  --color-indigo-faint: #1a1e2e;
 }
 
-@layer utilities {
-  @keyframes fade-in-up {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
+@layer base {
+  body {
+    background-color: var(--color-ink-black);
+    color: var(--color-paper);
+    font-family: var(--font-mono);
+    overflow-x: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+    line-height: 0.95;
+    text-transform: lowercase;
+  }
+
+  @media (pointer: fine) {
+    body, a, button, [role="button"] {
+      cursor: none !important;
     }
-    to {
-      opacity: 1;
-      transform: translateY(0);
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--color-ink-black);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #1a1e2e;
+      border-radius: 3px;
+      transition: background 0.3s ease;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #7880a8;
     }
   }
+}
 
-  @keyframes fast-blink {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0; }
+@layer components {
+  .section-label {
+    @apply font-mono text-indigo uppercase tracking-[0.2em] text-[10px] mb-8 block;
   }
+}
 
-  .animate-fade-in-up {
-    animation: fade-in-up 0.6s ease-out forwards;
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
   }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 
-  .animate-fast-blink {
-    animation: fast-blink 0.6s step-end infinite;
-  }
+@keyframes fast-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.animate-fade-up {
+  opacity: 0;
+  animation: fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fast-blink {
+  animation: fast-blink 0.9s step-end infinite;
 }

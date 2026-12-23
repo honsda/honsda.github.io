@@ -1,14 +1,18 @@
 {
   "about": {
-    "title": "About Me",
-    "body": "I'm a developer building things on the web. Passionate about clean code and minimalist design. I enjoy turning complex problems into simple, beautiful, and intuitive solutions."
+    "title": "About me",
+    "body": "hey, call me hons. computer engineering student at ITS and frontend developer based in Surabaya. i build interfaces with design sensibility and technical depth."
   },
   "projects": {
-    "title": "My Projects",
-    "body": "Working on various open-source projects and personal experiments. From low-level systems to high-level UI components, I love exploring the full stack."
+    "title": "Selected work",
+    "body": "eight projects across javanese and japanese language tools, sensor dashboards, robotics, and computer vision — from a kanji radical map to a self-balancing robot. all current work lives on github."
   },
-  "socials": {
-    "title": "Connect with Me",
-    "body": "I'm always open to discussing new projects, creative ideas or opportunities to be part of your visions. Find me on GitHub, Twitter, or LinkedIn."
+  "stack": {
+    "title": "Tools I use",
+    "body": "svelte, astro, typescript, python, flask, pixi.js, opencv, tailwind, and figma — plus embedded c++ for esp32 and raspberry pi work."
+  },
+  "contact": {
+    "title": "Get in touch",
+    "body": "moehd.abdullah@gmail.com — always open to new opportunities and collaborations. more at honsda.github.io/portfolio."
   }
 }

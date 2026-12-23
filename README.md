@@ -1,43 +1,28 @@
-# Astro Starter Kit: Minimal
+# honsda.github.io
+
+Root site for `honsda.github.io` — a small interactive terminal landing page sharing the visual language of the [portfolio](../porto) (now hosted at `/portfolio/`).
+
+## Stack
+
+- Astro (static build) + Svelte islands
+- Tailwind CSS v4 (theme tokens in `src/styles/global.css`)
+- Space Grotesk + JetBrains Mono via Google Fonts
+
+## Structure
+
+- `src/pages/index.astro` — landing page composition
+- `src/components/CmdPrompt.svelte` — keyboard/click navigable terminal
+- `src/data/content.json` — terminal section copy
+- `src/components/Cursor.svelte`, `Leaves.svelte` — ambient effects shared with the portfolio
+- `public/assets/` — insignia and ink mountain artwork
+
+## Development
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
+npm run dev     # local dev server
+npm run build   # static build to ./dist
+npm run preview # preview the production build
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Pushes to `main` deploy `dist/` through GitHub Pages via `.github/workflows/deploy.yml`.

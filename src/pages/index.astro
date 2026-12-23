@@ -1,23 +1,62 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import CmdPrompt from '../components/CmdPrompt.svelte';
+import Leaves from '../components/Leaves.svelte';
+import Footer from '../components/Footer.astro';
 ---
 
 <Layout>
-	<div class="opacity-0 animate-fade-in-up fill-mode-forwards">
-		<p class="text-xl md:text-2xl font-normal text-slate-500 mb-2">
-			welcome to
-		</p>
-		<h1 class="text-5xl md:text-7xl font-bold tracking-tight text-white leading-tight pl-4 md:pl-8">
-			honsda<span class="text-slate-600 font-medium">.github.io</span>
-		</h1>
-	</div>
+	<section class="relative min-h-screen w-full overflow-hidden bg-ink-black flex flex-col">
+		<!-- Falling leaves (Svelte component) -->
+		<Leaves client:load />
 
-	<CmdPrompt client:load />
+		<!-- Hero art: mountain vector layer -->
+		<div
+			class="absolute bottom-0 right-0 w-full h-[70%] lg:w-3/4 lg:h-3/4 z-0 pointer-events-none overflow-hidden"
+			style="mask-image: radial-gradient(circle at 100% 100%, black 20%, transparent 95%); -webkit-mask-image: radial-gradient(circle at 100% 100%, black 20%, transparent 95%);"
+		>
+			<div
+				class="w-full h-full bg-indigo opacity-30 mix-blend-lighten"
+				style="filter: saturate(1.8); mask-image: url('/assets/mountainvectors.svg'); -webkit-mask-image: url('/assets/mountainvectors.svg'); mask-size: cover; -webkit-mask-size: cover; mask-position: bottom; -webkit-mask-position: bottom; mask-repeat: no-repeat; -webkit-mask-repeat: no-repeat;"
+			></div>
+		</div>
+
+		<!-- Top bar -->
+		<header class="relative z-30 border-b border-white/5 bg-ink-black/80 backdrop-blur-md">
+			<div class="max-w-[1440px] mx-auto px-6 md:px-10 h-20 flex items-center justify-between">
+				<a href="/" class="flex items-center gap-4 group">
+					<img src="/assets/honsdainsignajava.svg" alt="honsda insignia" class="h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-110" />
+					<span class="font-mono text-[9px] text-paper-ghost uppercase tracking-[0.25em] transition-colors duration-300 group-hover:text-paper">honsda</span>
+				</a>
+
+				<nav class="flex items-center gap-6">
+					<a href="/portfolio/" class="font-mono text-[10px] uppercase tracking-[0.2em] text-paper-muted hover:text-paper transition-colors duration-300">Portfolio</a>
+					<a href="https://github.com/honsda" target="_blank" rel="noopener noreferrer" class="font-mono text-[10px] uppercase tracking-[0.2em] text-paper-muted hover:text-paper transition-colors duration-300">GitHub</a>
+				</nav>
+			</div>
+		</header>
+
+		<!-- Main content -->
+		<main class="relative z-20 flex-1 w-full max-w-[1440px] mx-auto px-6 md:px-10 pt-16 pb-20 md:pt-24 flex flex-col justify-center">
+			<div>
+				<span class="animate-fade-up block font-mono text-[9.5px] text-indigo tracking-[0.22em] mb-4 uppercase">
+					— honsda / root / terminal
+				</span>
+
+				<h1 class="font-display font-bold leading-[0.95] text-[clamp(1.9rem,6.5vw,3.8rem)] flex flex-col">
+					<span class="animate-fade-up whitespace-nowrap text-transparent" style="-webkit-text-stroke: 1.2px rgba(232,228,220,0.4); animation-delay: 0.15s;">
+						welcome to
+					</span>
+					<span class="animate-fade-up whitespace-nowrap text-paper" style="animation-delay: 0.3s;">
+						honsda<span class="text-indigo">.github.io</span>
+					</span>
+				</h1>
+			</div>
+
+			<CmdPrompt client:load />
+		</main>
+
+		<!-- Footer -->
+		<Footer />
+	</section>
 </Layout>
-
-<style>
-	.fill-mode-forwards {
-		animation-fill-mode: forwards;
-	}
-</style>

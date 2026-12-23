@@ -1,23 +1,62 @@
 ---
-import '@fontsource-variable/plus-jakarta-sans';
 import '../styles/global.css';
+import Cursor from '../components/Cursor.svelte';
 ---
 
+<!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/homse.svg" />
 		<meta name="viewport" content="width=device-width" />
+		<meta name="description" content="honsda — Muhammad Abdullah. Computer engineering student and frontend developer based in Surabaya, Indonesia." />
+		<link rel="icon" type="image/svg+xml" href="/assets/honsdainsignajava.svg" />
 		<meta name="generator" content={Astro.generator} />
 		<title>honsda.github.io</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
 	</head>
-	<body class="bg-[#0a0b10] font-sans min-h-screen text-slate-200 flex flex-col">
-		<main class="w-[80%] mx-auto py-[20vh] flex-1 flex flex-col items-start justify-center">
-			<slot />
-		</main>
-		<footer class="w-[80%] mx-auto py-8 flex justify-between items-center text-[11px] lowercase tracking-[0.2em] text-slate-600 border-t border-white/5">
-			<span>made with love by hons</span>
-			<span class="hover:text-emerald-500 transition-colors cursor-default">hi</span>
-		</footer>
+	<body class="bg-ink-black font-mono text-paper antialiased">
+		<Cursor client:load />
+		<slot />
+
+		<script>
+			import Lenis from 'lenis';
+
+			const lenis = new Lenis({
+				duration: 1.2,
+				easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+				orientation: 'vertical',
+				gestureOrientation: 'vertical',
+				smoothWheel: true,
+				wheelMultiplier: 1,
+				smoothTouch: false,
+				touchMultiplier: 2,
+				infinite: false,
+			});
+
+			function raf(time) {
+				lenis.raf(time);
+				requestAnimationFrame(raf);
+			}
+
+			requestAnimationFrame(raf);
+
+			document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+				anchor.addEventListener('click', (e) => {
+					e.preventDefault();
+					const targetId = anchor.getAttribute('href');
+					if (!targetId || targetId === '#') return;
+
+					const targetElement = document.querySelector(targetId);
+					if (targetElement) {
+						lenis.scrollTo(targetElement, {
+							offset: 0,
+							duration: 1.5,
+						});
+					}
+				});
+			});
+		</script>
 	</body>
 </html>
