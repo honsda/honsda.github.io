@@ -1,0 +1,454 @@
+---
+const projects = [
+  {
+    name: 'merna',
+    links: [{ label: 'github', href: 'https://github.com/honsda/merna' }],
+    desc: 'worldpainter-style minecraft world generator and editor - Rust, streaming Anvil export, CLI, GUI, HTTP API',
+  },
+  {
+    name: 'kmap',
+    links: [
+      { label: 'live', href: 'https://honsda.github.io/kmap/' },
+      { label: 'github', href: 'https://github.com/honsda/kmap' },
+    ],
+    desc: 'interactive kanji radical map on an infinite canvas - Svelte, TypeScript',
+  },
+  {
+    name: 'Bausastra Jawa',
+    links: [{ label: 'github', href: 'https://github.com/honsda/bausastra-jawa' }],
+    desc: 'mapped-out Javanese dictionary with ngoko, krama, kawi, and Aksara Jawa - Python, Flask, PostgreSQL/SQLite, Svelte',
+  },
+  {
+    name: 'MusHy',
+    links: [{ label: 'github', href: 'https://github.com/honsda/mushy' }],
+    desc: 'raspberry pi fungal growth forecast dashboard with spatial heatmaps - Python, DHT22, BH1750, Wi-Fi/Bluetooth',
+  },
+  {
+    name: 'Self-Balancing Robot',
+    links: [{ label: 'github', href: 'https://github.com/honsda/FP-Embed-SelfBalancingRobot-Kelompok07' }],
+    desc: 'two-wheeled self-balancing robot with PID control - C++, ESP32-S3, FreeRTOS, MPU6050, DRV8833',
+  },
+  {
+    name: 'Reeman',
+    links: [{ label: 'github', href: 'https://github.com/honsda/reeman-ml' }],
+    desc: 'robot telemetry, navigation, SLAM, and replanning tooling - Python, serial control, live studio',
+  },
+  {
+    name: 'Sinau',
+    links: [
+      { label: 'live', href: 'https://honsda.github.io/sinau/' },
+      { label: 'github', href: 'https://github.com/honsda/sinau' },
+    ],
+    desc: 'Latin-to-Aksara Jawa translator and learning guide - Svelte, Vite',
+  },
+  {
+    name: 'Javanese Keyboard Correction',
+    links: [{ label: 'github', href: 'https://github.com/honsda/javanese-keyboard-correction' }],
+    desc: 'keyboard correction and spell-check system for Javanese script - SvelteKit, Aksara Jawa',
+  },
+  {
+    name: 'Stereo Vision Measurement',
+    links: [{ label: 'github', href: 'https://github.com/honsda/pcv-proj-2' }],
+    desc: 'stereo camera calibration and subject/object measurement with error evaluation - Python, OpenCV, NumPy',
+  },
+];
+
+const stack = [
+  { label: 'languages', items: 'TypeScript, JavaScript, Python, C++, Java, Rust' },
+  { label: 'frameworks', items: 'Svelte, SvelteKit, Astro, Vue.js, React, Tailwind CSS, PixiJS' },
+  { label: 'tools & data', items: 'Git, GitHub, Figma, Flask, PostgreSQL, SQLite, OpenCV, NumPy, MapLibre, QGIS' },
+  { label: 'hardware & AI', items: 'ESP32-S3, FreeRTOS, Raspberry Pi, sensors; Claude, DeepSeek, Kimi' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Resume — Muhammad Abdullah (honsda)</title>
+    <meta
+      name="description"
+      content="Compact resume of Muhammad Abdullah (honsda) — computer engineering student at ITS and frontend developer."
+    />
+    <link rel="icon" type="image/svg+xml" href="/assets/honsdainsignajava.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style is:global>
+      :root {
+        --paper: #f6f1e6;
+        --paper-surface: rgba(246, 241, 230, 0.92);
+        --ink: #121212;
+        --muted: #5a5a5a;
+        --accent: #b30000;
+        --rule: rgba(18, 18, 18, 0.18);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body,
+      html {
+        background: var(--paper);
+        color: var(--ink);
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        padding: 2.5rem 0.75rem 0.5rem;
+        font-family: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+        font-size: 15px;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      p,
+      ul {
+        margin: 0;
+      }
+
+      ul {
+        padding: 0;
+        list-style: none;
+      }
+
+      .page {
+        width: 100%;
+        max-width: 42rem;
+        padding: 0 1.5rem;
+      }
+
+      .paper {
+        min-height: calc(100vh - 3rem);
+        padding: 2.4rem 1.25rem;
+        background: var(--paper-surface);
+        border: 1px solid rgba(18, 18, 18, 0.12);
+        box-shadow: 0 10px 30px rgba(18, 18, 18, 0.08);
+      }
+
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 1.5rem;
+      }
+
+      .name {
+        font-size: 1.125rem;
+        letter-spacing: 0.02em;
+        line-height: 1.4;
+      }
+
+      .cursor-line {
+        margin-top: 0.3rem;
+        color: var(--muted);
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.8rem;
+      }
+
+      .blink {
+        display: inline-block;
+        animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+      }
+
+      .top-link {
+        margin-top: 0.25rem;
+        font-size: 0.92rem;
+      }
+
+      .nav {
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+        text-align: right;
+        font-size: 0.94rem;
+      }
+
+      .nav a {
+        transition: color 0.15s ease;
+      }
+
+      .nav a:hover {
+        color: var(--accent);
+      }
+
+      .nav a[aria-current='page'] {
+        color: var(--accent);
+      }
+
+      .rule {
+        margin: 1.6rem 0;
+        border: 0;
+        border-top: 1px solid var(--rule);
+      }
+
+      .section-title {
+        padding: 1.6rem 0 0.8rem;
+        color: var(--accent);
+        font-size: 0.82rem;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      .ink-body {
+        color: var(--ink);
+      }
+
+      .muted {
+        color: var(--muted);
+      }
+
+      .accent-link {
+        color: var(--accent);
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+
+      .accent-link:hover {
+        opacity: 0.85;
+      }
+
+      .entry {
+        margin-bottom: 1.05rem;
+      }
+
+      .entry:last-child {
+        margin-bottom: 0;
+      }
+
+      .entry-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .entry-links {
+        display: flex;
+        flex-shrink: 0;
+        gap: 0.75rem;
+        font-size: 0.86rem;
+      }
+
+      .entry-links a {
+        color: var(--accent);
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+
+      .entry-links a:hover {
+        opacity: 0.85;
+      }
+
+      .entry-desc {
+        color: var(--muted);
+        font-size: 0.92rem;
+        line-height: 1.45;
+      }
+
+      .profile-text {
+        color: var(--ink);
+        line-height: 1.55;
+      }
+
+      .footer {
+        display: flex;
+        flex-direction: column;
+        gap: 0.45rem;
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        align-items: center;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.02em;
+      }
+
+      .footer-links a {
+        color: var(--accent);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      .footer-note {
+        color: var(--muted);
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.7rem;
+        letter-spacing: 0.08em;
+      }
+
+      @keyframes pulse {
+        50% {
+          opacity: 0.5;
+        }
+      }
+
+      @media (max-width: 680px) {
+        body {
+          padding-top: 2rem;
+          font-size: 14px;
+        }
+
+        .page {
+          padding: 0 0.85rem;
+        }
+
+        .paper {
+          min-height: calc(100vh - 2.5rem);
+          padding: 2rem 1.1rem;
+        }
+      }
+
+      @media print {
+        body {
+          display: block;
+          padding: 0;
+          background: #fff;
+          font-size: 10.5px;
+        }
+
+        .page {
+          max-width: none;
+          padding: 0;
+        }
+
+        .paper {
+          min-height: 0;
+          padding: 0;
+          background: #fff;
+          border: 0;
+          box-shadow: none;
+        }
+
+        .section-title {
+          padding: 0.9rem 0 0.35rem;
+        }
+
+        .rule {
+          margin: 0.9rem 0;
+        }
+
+        .entry {
+          margin-bottom: 0.55rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <div class="paper">
+        <header class="header">
+          <div>
+            <p class="name">Muhammad Abdullah</p>
+            <p class="cursor-line"><span class="blink">_</span> honsda</p>
+            <p class="top-link"><a href="/portfolio" class="accent-link">portfolio</a></p>
+          </div>
+          <nav class="nav" aria-label="Sections">
+            <a href="/resume" aria-current="page">resume</a>
+            <a href="#education">education</a>
+            <a href="#projects">projects</a>
+            <a href="#stack">stack</a>
+            <a href="https://github.com/honsda" target="_blank" rel="noreferrer">github</a>
+            <a href="mailto:moehd.abdullah@gmail.com">contact</a>
+          </nav>
+        </header>
+
+        <hr class="rule" />
+
+        <section aria-labelledby="profile-heading">
+          <div class="section-title" id="profile-heading">PROFILE</div>
+          <p class="profile-text">
+            Computer engineering student at ITS and frontend developer based in Surabaya. I build
+            considered web experiences across frameworks, mapping tools, language projects, design
+            systems, and embedded/robotics experiments.
+          </p>
+        </section>
+
+        <hr class="rule" />
+
+        <section id="education" aria-labelledby="education-heading">
+          <div class="section-title" id="education-heading">EDUCATION</div>
+          <div class="entry">
+            <p class="ink-body">
+              <a href="https://its.ac.id" class="accent-link" target="_blank" rel="noreferrer">
+                Institut Teknologi Sepuluh Nopember (ITS)
+              </a>
+              - Computer Engineering
+            </p>
+            <p class="muted">Undergraduate - Surabaya, Indonesia</p>
+          </div>
+        </section>
+
+        <hr class="rule" />
+
+        <section id="projects" aria-labelledby="projects-heading">
+          <div class="section-title" id="projects-heading">PROJECTS</div>
+          {projects.map((project) => (
+            <div class="entry">
+              <div class="entry-head">
+                <p class="ink-body">{project.name}</p>
+                <div class="entry-links">
+                  {project.links.map((link) => (
+                    <a href={link.href} target="_blank" rel="noreferrer">{link.label}</a>
+                  ))}
+                </div>
+              </div>
+              <p class="entry-desc">{project.desc}</p>
+            </div>
+          ))}
+        </section>
+
+        <hr class="rule" />
+
+        <section id="stack" aria-labelledby="stack-heading">
+          <div class="section-title" id="stack-heading">STACK</div>
+          {stack.map((row) => (
+            <div class="entry">
+              <p class="ink-body">{row.label}</p>
+              <p class="entry-desc">{row.items}</p>
+            </div>
+          ))}
+        </section>
+
+        <hr class="rule" />
+
+        <footer class="footer">
+          <p class="muted">Open to work &amp; collaborations - Surabaya, Indonesia</p>
+          <div class="footer-links">
+            <a href="mailto:moehd.abdullah@gmail.com">moehd.abdullah@gmail.com</a>
+            <span class="muted">/</span>
+            <a href="https://github.com/honsda" target="_blank" rel="noreferrer">github</a>
+            <span class="muted">/</span>
+            <a href="/portfolio">portfolio</a>
+            <span class="muted">/</span>
+            <span class="muted">discord: honsda</span>
+          </div>
+          <p class="footer-note">honsda.github.io / resume</p>
+        </footer>
+      </div>
+    </main>
+  </body>
+</html>
