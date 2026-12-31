@@ -75,7 +75,7 @@ const stack = [
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <style is:global>
@@ -115,9 +115,10 @@ const stack = [
         margin: 0;
         min-height: 100vh;
         overflow-x: hidden;
-        font-family: 'JetBrains Mono', ui-monospace, monospace;
-        font-size: 11px;
-        line-height: 1.85;
+        font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+        font-size: 13px;
+        line-height: 1.65;
+        text-transform: lowercase;
         -webkit-font-smoothing: antialiased;
       }
 
@@ -195,22 +196,22 @@ const stack = [
 
       .header {
         display: flex;
-        align-items: flex-start;
+        align-items: center;
         justify-content: space-between;
-        gap: 32px;
+        gap: 24px;
         flex-wrap: wrap;
-        padding-bottom: 24px;
+        padding-bottom: 20px;
         border-bottom: 1px solid var(--line);
       }
 
       .brand {
         display: flex;
         align-items: center;
-        gap: 18px;
+        gap: 14px;
       }
 
       .logo {
-        height: 72px;
+        height: 60px;
         width: auto;
         object-fit: contain;
         opacity: 0.9;
@@ -222,17 +223,9 @@ const stack = [
         filter: drop-shadow(0 0 18px rgba(120, 128, 168, 0.55));
       }
 
-      .eyebrow {
-        margin-bottom: 6px;
-        color: var(--indigo);
-        font-size: 9px;
-        letter-spacing: 0.22em;
-        text-transform: uppercase;
-      }
-
       .name {
         font-family: 'Space Grotesk', sans-serif;
-        font-size: clamp(1.55rem, 3.4vw, 2.1rem);
+        font-size: clamp(1.45rem, 3vw, 1.85rem);
         font-weight: 700;
         letter-spacing: -0.03em;
         line-height: 1;
@@ -248,22 +241,20 @@ const stack = [
       }
 
       .handle {
-        margin-top: 8px;
+        margin-top: 5px;
         color: var(--paper-dim);
-        font-size: 10px;
-        letter-spacing: 0.02em;
+        font-size: 11px;
+        letter-spacing: 0.01em;
       }
 
       .nav {
         display: flex;
         flex-wrap: wrap;
         justify-content: flex-end;
-        gap: 4px 14px;
-        padding-top: 6px;
+        gap: 4px 20px;
         color: var(--paper-muted);
-        font-size: 9px;
-        letter-spacing: 0.18em;
-        text-transform: uppercase;
+        font-size: 11px;
+        letter-spacing: 0.01em;
       }
 
       .nav a {
@@ -272,10 +263,6 @@ const stack = [
 
       .nav a:hover {
         color: var(--paper);
-      }
-
-      .nav a[aria-current='page'] {
-        color: var(--indigo);
       }
 
       .profile {
@@ -287,26 +274,25 @@ const stack = [
         padding-left: 16px;
         border-left: 1px solid rgba(120, 128, 168, 0.35);
         color: var(--text-soft);
-        font-size: 11px;
-        line-height: 1.95;
+        font-size: 12.5px;
+        line-height: 1.75;
       }
 
       .section {
-        margin-top: 34px;
+        margin-top: 30px;
       }
 
       .section-head {
         display: flex;
         align-items: center;
-        gap: 14px;
-        margin-bottom: 18px;
+        gap: 12px;
+        margin-bottom: 14px;
       }
 
       .label {
         color: var(--indigo);
-        font-size: 9.5px;
-        letter-spacing: 0.22em;
-        text-transform: uppercase;
+        font-size: 10px;
+        letter-spacing: 0.12em;
         white-space: nowrap;
       }
 
@@ -344,16 +330,15 @@ const stack = [
 
       .meta {
         color: var(--paper-dim);
-        font-size: 10px;
-        letter-spacing: 0.02em;
+        font-size: 11.5px;
+        letter-spacing: 0.01em;
       }
 
       .edu-loc {
         color: var(--paper-ghost);
-        font-size: 9px;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-        padding-top: 5px;
+        font-size: 10px;
+        letter-spacing: 0.03em;
+        padding-top: 6px;
       }
 
       .project-grid {
@@ -368,7 +353,7 @@ const stack = [
         position: relative;
         display: flex;
         flex-direction: column;
-        min-height: 126px;
+        min-height: 136px;
         padding: 16px 18px 18px;
         background: rgba(8, 8, 8, 0.84);
         transition: background 0.35s ease;
@@ -406,16 +391,15 @@ const stack = [
 
       .project-num {
         color: var(--paper-ghost);
-        font-size: 8.5px;
-        letter-spacing: 0.18em;
+        font-size: 9.5px;
+        letter-spacing: 0.06em;
       }
 
       .project-links {
         display: flex;
         gap: 10px;
-        font-size: 8.5px;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
+        font-size: 10px;
+        letter-spacing: 0.01em;
       }
 
       .project-links a {
@@ -428,9 +412,9 @@ const stack = [
       }
 
       .project h3 {
-        margin-bottom: 7px;
+        margin-bottom: 6px;
         font-family: 'Space Grotesk', sans-serif;
-        font-size: 1.02rem;
+        font-size: 1.05rem;
         font-weight: 600;
         letter-spacing: -0.02em;
         line-height: 1.2;
@@ -444,8 +428,8 @@ const stack = [
 
       .desc {
         color: var(--text-body);
-        font-size: 9.5px;
-        line-height: 1.75;
+        font-size: 11px;
+        line-height: 1.6;
       }
 
       .stack-list {
@@ -473,15 +457,14 @@ const stack = [
 
       .stack-label {
         color: var(--indigo);
-        font-size: 9px;
-        letter-spacing: 0.18em;
-        text-transform: uppercase;
+        font-size: 10px;
+        letter-spacing: 0.08em;
       }
 
       .stack-items {
         color: var(--text-soft);
-        font-size: 10px;
-        line-height: 1.8;
+        font-size: 11.5px;
+        line-height: 1.65;
       }
 
       .footer {
@@ -499,9 +482,8 @@ const stack = [
         align-items: center;
         gap: 6px 12px;
         color: var(--paper-muted);
-        font-size: 9px;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
+        font-size: 10px;
+        letter-spacing: 0.01em;
       }
 
       .footer-links a {
@@ -523,9 +505,8 @@ const stack = [
         justify-content: space-between;
         gap: 8px 18px;
         color: var(--paper-ghost);
-        font-size: 8.5px;
-        letter-spacing: 0.18em;
-        text-transform: uppercase;
+        font-size: 9px;
+        letter-spacing: 0.03em;
       }
 
       .heart {
@@ -564,27 +545,32 @@ const stack = [
       }
 
       @media (max-width: 599px) {
+        body {
+          font-size: 12.5px;
+        }
+
         .page {
           padding: 28px 18px 44px;
         }
 
         .header {
           flex-direction: column;
-          gap: 18px;
-          padding-bottom: 20px;
+          align-items: flex-start;
+          gap: 16px;
+          padding-bottom: 18px;
         }
 
         .brand {
-          gap: 14px;
+          gap: 12px;
         }
 
         .logo {
-          height: 56px;
+          height: 48px;
         }
 
         .nav {
           justify-content: flex-start;
-          padding-top: 0;
+          gap: 6px 18px;
         }
 
         .project {
@@ -625,18 +611,13 @@ const stack = [
             class="logo"
           />
           <div>
-            <p class="eyebrow">// resume</p>
             <h1 class="name">muhammad abdullah<span class="cursor">_</span></h1>
             <p class="handle">honsda / computer engineering @ ITS / frontend developer</p>
           </div>
         </div>
 
-        <nav class="nav" aria-label="Sections">
-          <a href="/resume" aria-current="page">resume</a>
+        <nav class="nav" aria-label="Links">
           <a href="/portfolio">portfolio</a>
-          <a href="#education">education</a>
-          <a href="#projects">projects</a>
-          <a href="#stack">stack</a>
           <a href="https://github.com/honsda" target="_blank" rel="noreferrer">github</a>
           <a href="mailto:moehd.abdullah@gmail.com">contact</a>
         </nav>
